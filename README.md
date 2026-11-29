@@ -100,6 +100,7 @@ The following projects are **100% Free and Open-Source under the permissive MIT 
 | **Instant Dynamic UPI Payment Gateway** | Core PHP 8.2+ • QR.js • Atomic Transactions • Bootstrap 5.3 | Client-side dynamic UPI QR code generator, customer payment request submission, and atomic administrative approval workflow (`begin_transaction()`). | [View Code → `instant-upi-payment-gateway`](https://github.com/RG-Creators/instant-upi-payment-gateway) |
 | **ConvoManage Event & Chat Suite** | Core PHP 8.2+ • AES-128-CTR OpenSSL • PDO • WebSocket/Polling | End-to-end encrypted room messaging, 6-character alphanumeric join codes, role-based organizer controls, and zero plain-text storage. | [View Code → `convomanage-event-suite`](https://github.com/RG-Creators/convomanage-event-suite) |
 | **OTP Auth & Esports Tournament Portal** | Core PHP 8.2+ • PHPMailer 6.9 • Rate-Limited Tokens • MySQL | Time-sensitive 6-digit cryptographic OTP authentication, anti-replay single-use tokens, competitive esports team roster registration, and match brackets. | [View Code → `otp-auth-tournament-portal`](https://github.com/RG-Creators/otp-auth-tournament-portal) |
+| **SH Esports Tournament Platform** | Core PHP 8.2+ • Tailwind CSS • Real-Time UI Telemetry • MySQL | Cyberpunk competitive esports tournament suite with two-step squad registration, multi-tier referral tracking engine, dynamic frosted header, and admin moderation console. | [View Code → `sh-esports-tournament-platform`](https://github.com/RG-Creators/sh-esports-tournament-platform) |
 
 ---
 
@@ -107,41 +108,38 @@ The following projects are **100% Free and Open-Source under the permissive MIT 
 
 My engineering standard adheres to high reliability, local-first offline resilience, and strict database transaction boundaries:
 
-```
-+-----------------------------------------------------------------------------------------+
-|                        HIGH-CONCURRENCY DISTRIBUTED WORKFLOW                            |
-+-----------------------------------------------------------------------------------------+
-|                                                                                         |
-|   [ Customers & Clients ]           [ Multi-Outlet Cashiers ]         [ Remote Admins ] |
-|      (Mobile / Desktop)              (Android POS Terminals)         (Analytics Portal) |
-|              |                                  |                             |         |
-|              +------------------+---------------+-----------------------------+         |
-|                                 |                                                       |
-|                                 v HTTPS / TLS 1.3                                       |
-|               +-----------------------------------+                                     |
-|               |       EDGE CLOUD INFRASTRUCTURE   |                                     |
-|               |   - Nginx / LiteSpeed Reverse Proxy                                     |
-|               |   - Rate Limiting & CSRF Shield   |                                     |
-|               +-----------------+-----------------+                                     |
-|                                 |                                                       |
-|                                 v                                                       |
-|               +-----------------------------------+                                     |
-|               |   LARAVEL 11/12 & CORE PHP 8.2+   |                                     |
-|               |   - Strict Session RBAC Middlewares                                     |
-|               |   - Parameterized PDO Prepared SQL|                                     |
-|               |   - Atomic DB Transactions (`FOR UPDATE`)                               |
-|               +-----------------+-----------------+                                     |
-|                                 |                                                       |
-|                 +---------------+---------------+                                       |
-|                 v                               v                                       |
-|   +---------------------------+   +-------------------------------------------------+   |
-|   |   MYSQL RELATIONAL TIER   |   |        HARDWARE ESC/POS DISPATCH BRIDGE         |   |
-|   | - High-Concurrency Engine |   |  - Parallel Raw ByteStream Dispatch (Port 9100) |   |
-|   | - B-Tree Composite Indexes|   |  - Split Routing: `BKOT` / `KKOT` / `BILL`      |   |
-|   | - Foreign-Key Consistency |   |  - Bluetooth BLE, USB OTG, TCP/IP LAN           |   |
-|   +---------------------------+   +-------------------------------------------------+   |
-|                                                                                         |
-+-----------------------------------------------------------------------------------------+
+```mermaid
+flowchart TD
+    subgraph Clients["CLIENT ACCESS LAYER"]
+        direction TB
+        C1["Customers & Clients (Mobile / Desktop)"]
+        C2["Multi-Outlet Cashiers (Android POS Terminals)"]
+        C3["Remote Administrators (Analytics Portal)"]
+    end
+
+    subgraph Edge["EDGE CLOUD INFRASTRUCTURE"]
+        direction TB
+        E1["Nginx / LiteSpeed Reverse Proxy"]
+        E2["Rate Limiting & Cryptographic CSRF Shield"]
+    end
+
+    subgraph Core["APPLICATION & BUSINESS CORE"]
+        direction TB
+        A1["Laravel 11/12 & Core PHP 8.2+"]
+        A2["Strict Session RBAC & Auth Gateways"]
+        A3["Parameterized PDO Prepared Statements & Atomic Transactions"]
+    end
+
+    subgraph DataTier["DATA & HARDWARE LAYER"]
+        direction TB
+        D1["MySQL Relational Cluster (B-Tree Indexes & ACID Isolation)"]
+        D2["Hardware ESC/POS Dispatch Bridge (Parallel Port 9100 / BLE / USB)"]
+    end
+
+    Clients -->|HTTPS / TLS 1.3| Edge
+    Edge --> Core
+    Core --> D1
+    Core --> D2
 ```
 
 #### Core Engineering Principles:
